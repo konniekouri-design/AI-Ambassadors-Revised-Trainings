@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Ambassadors | empowAIring U Infographic</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        space: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            primary: '#0B2545',
+                            secondary: '#134074',
+                            tertiary: '#1D5A9C',
+                            accent: '#E63946', // Vibrant Red
+                            accentLight: '#F8B4B4',
+                            light: '#F8FAFC',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8FAFC;
+            color: #0F172A;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .font-space {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        /* Smooth scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #F8FAFC; }
+        ::-webkit-scrollbar-thumb { background: #134074; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #E63946; }
+
+        /* Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Flip Card CSS */
+        .flip-card {
+            background-color: transparent;
+            perspective: 1000px;
+            height: 220px;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .flip-card-front {
+            background-color: #134074;
+            border-top: 4px solid #E63946;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .flip-card-back {
+            background-color: #E63946;
+            color: white;
+            transform: rotateY(180deg);
+            box-shadow: 0 10px 25px -5px rgba(230, 57, 70, 0.3);
+        }
+
+        /* Timeline styling */
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(to bottom, #134074, #E63946);
+            z-index: 0;
+        }
+        @media (max-width: 768px) {
+            .timeline-line {
+                left: 20px;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-accent selection:text-white">
+
+    <!-- Sticky Header -->
+    <nav class="fixed w-full z-50 bg-brand-primary/95 backdrop-blur-sm border-b border-white/10 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="font-space font-bold text-xl tracking-tight text-white">
+                empow<span class="text-brand-accent">AI</span>ring U
+            </div>
+            <!-- Removed the Virtual Kick-off label here -->
+        </div>
+    </nav>
+
+    <!-- SECTION 1: HERO -->
+    <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 bg-gradient-to-br from-brand-primary to-brand-secondary overflow-hidden">
+        <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGcgcG9pbnRlci1ldmVudHM9Im5vbmUiIGZpbGw9Im5vbmUiIGZpbGwtcnVsZT0iZXZlbm9kZCIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utb3BhY2l0eT0iMC4wNSI+PGNpcmNsZSBjeD0iMzAiIGN5PSIzMCIgcj0iMSIvPjwvZz48L3N2Zz4=')]"></div>
+        <div class="absolute top-0 right-0 w-[600px] h-[600px] bg-brand-tertiary/30 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/3"></div>
+        <div class="absolute bottom-0 left-0 w-[400px] h-[400px] bg-brand-accent/20 rounded-full blur-[80px] translate-y-1/2 -translate-x-1/3"></div>
+
+        <div class="relative z-10 max-w-5xl mx-auto px-6 text-center reveal active">
+            <!-- Removed the Welcome to the network label here -->
+            
+            <h1 class="text-6xl md:text-8xl font-bold text-white leading-tight mb-2 font-space tracking-tight">
+                empow<span class="text-brand-accent">AI</span>ring U
+            </h1>
+            <div class="text-brand-accent text-sm md:text-base font-bold uppercase tracking-[0.2em] mb-12">
+                Empowering people to do what matters most
+            </div>
+            
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">
+                AI <span class="text-brand-accent">Ambassadors</span>
+            </h2>
+            
+            <p class="text-xl md:text-2xl text-slate-300 max-w-3xl mx-auto font-light leading-relaxed">
+                Through our AI journey, we want every employee to feel confident, capable, and supported in own work.
+            </p>
+        </div>
+    </section>
+
+    <!-- SECTION 2: SCOPE OF ROLE -->
+    <section class="py-20 bg-white border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <span class="text-brand-accent font-bold text-sm uppercase tracking-widest">The Big Picture</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-brand-primary mt-2">SCOPE OF YOUR ROLE as AI AMBASSADOR</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-slate-50 p-8 rounded-2xl border border-slate-100 hover:border-brand-accent hover:shadow-lg transition-all duration-300 reveal text-center group">
+                    <div class="w-16 h-16 bg-brand-primary text-white rounded-full flex items-center justify-center text-2xl mx-auto mb-6 group-hover:bg-brand-accent transition-colors">
+                        <i class="fa-solid fa-rocket"></i>
+                    </div>
+                    <p class="text-brand-primary font-semibold text-lg leading-relaxed">
+                        Accelerate AI Adoption across your team
+                    </p>
+                </div>
+                <div class="bg-slate-50 p-8 rounded-2xl border border-slate-100 hover:border-brand-accent hover:shadow-lg transition-all duration-300 reveal text-center group" style="transition-delay: 100ms;">
+                    <div class="w-16 h-16 bg-brand-primary text-white rounded-full flex items-center justify-center text-2xl mx-auto mb-6 group-hover:bg-brand-accent transition-colors">
+                        <i class="fa-solid fa-bridge"></i>
+                    </div>
+                    <p class="text-brand-primary font-semibold text-lg leading-relaxed">
+                        Act as a “bridge” between central/Group AI teams and the business functions
+                    </p>
+                </div>
+                <div class="bg-slate-50 p-8 rounded-2xl border border-slate-100 hover:border-brand-accent hover:shadow-lg transition-all duration-300 reveal text-center group" style="transition-delay: 200ms;">
+                    <div class="w-16 h-16 bg-brand-primary text-white rounded-full flex items-center justify-center text-2xl mx-auto mb-6 group-hover:bg-brand-accent transition-colors">
+                        <i class="fa-solid fa-seedling"></i>
+                    </div>
+                    <p class="text-brand-primary font-semibold text-lg leading-relaxed">
+                        Support in enhancing a culture of AI experimentation and continuous efficiency
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: CORE ACCOUNTABILITIES -->
+    <section class="py-24 bg-brand-primary text-white relative overflow-hidden">
+        <!-- Decorative bg -->
+        <div class="absolute top-0 left-0 w-full h-full bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-brand-secondary/40 via-brand-primary to-brand-primary pointer-events-none"></div>
+        
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="mb-16 reveal">
+                <span class="text-brand-accent font-bold text-sm uppercase tracking-widest block mb-2">AI Ambassador: let reflect on the role</span>
+                <h2 class="text-3xl md:text-5xl font-bold">CORE ACCOUNTABILITIES</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- 1 -->
+                <div class="bg-white/10 backdrop-blur-sm p-8 rounded-2xl border border-white/10 relative overflow-hidden reveal hover:-translate-y-2 transition-transform shadow-xl">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-brand-accent/20 rounded-bl-full -mr-4 -mt-4 transition-colors group-hover:bg-brand-accent/40"></div>
+                    <div class="text-brand-accent font-space text-4xl font-bold mb-4 opacity-90">01</div>
+                    <h3 class="text-xl font-bold mb-3">Adopt AI & advocate</h3>
+                    <ul class="space-y-3 text-sm text-slate-200">
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-brand-accent mt-1"></i> Promote AI adoption within assigned team</li>
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-brand-accent mt-1"></i> Act as a first point of contact for AI-use related topics and support employees in using AI in daily work</li>
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-brand-accent mt-1"></i> Dedicate 2-4 hours/month to provide ad hoc support to colleagues</li>
+                    </ul>
+                </div>
+                <!-- 2 -->
+                <div class="bg-white/10 backdrop-blur-sm p-8 rounded-2xl border border-white/10 relative overflow-hidden reveal hover:-translate-y-2 transition-transform shadow-xl" style="transition-delay: 100ms;">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-brand-accent/20 rounded-bl-full -mr-4 -mt-4"></div>
+                    <div class="text-brand-accent font-space text-4xl font-bold mb-4 opacity-90">02</div>
+                    <h3 class="text-xl font-bold mb-3">Support in building capability & transfer knowledge</h3>
+                    <ul class="space-y-3 text-sm text-slate-200">
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-brand-accent mt-1"></i> Provide hands‑on support (demos, coaching and day‑to‑day assistance)</li>
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-brand-accent mt-1"></i> Share practical guidance (e.g., prompts, good practices) and contribute to internal knowledge repositories</li>
+                    </ul>
+                </div>
+                <!-- 3 -->
+                <div class="bg-white/10 backdrop-blur-sm p-8 rounded-2xl border border-white/10 relative overflow-hidden reveal hover:-translate-y-2 transition-transform shadow-xl" style="transition-delay: 200ms;">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-brand-accent/20 rounded-bl-full -mr-4 -mt-4"></div>
+                    <div class="text-brand-accent font-space text-4xl font-bold mb-4 opacity-90">03</div>
+                    <h3 class="text-xl font-bold mb-3">Identify “use cases” & support in enablement</h3>
+                    <ul class="space-y-3 text-sm text-slate-200">
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-brand-accent mt-1"></i> Identify, prioritize high-impact AI use cases</li>
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-brand-accent mt-1"></i> Support testing, implementation, and scaling of AI use cases</li>
+                    </ul>
+                </div>
+                <!-- 4 -->
+                <div class="bg-white/10 backdrop-blur-sm p-8 rounded-2xl border border-white/10 relative overflow-hidden reveal hover:-translate-y-2 transition-transform shadow-xl">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-brand-accent/20 rounded-bl-full -mr-4 -mt-4"></div>
+                    <div class="text-brand-accent font-space text-4xl font-bold mb-4 opacity-90">04</div>
+                    <h3 class="text-xl font-bold mb-3">Promote “responsible AI”</h3>
+                    <ul class="space-y-3 text-sm text-slate-200">
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-brand-accent mt-1"></i> Promote compliant, responsible AI use aligned with Group’s policies</li>
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-brand-accent mt-1"></i> Guide employees on thoroughly reviewing AI outcomes</li>
+                    </ul>
+                </div>
+                <!-- 5 -->
+                <div class="bg-white/10 backdrop-blur-sm p-8 rounded-2xl border border-white/10 relative overflow-hidden reveal hover:-translate-y-2 transition-transform shadow-xl" style="transition-delay: 100ms;">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-brand-accent/20 rounded-bl-full -mr-4 -mt-4"></div>
+                    <div class="text-brand-accent font-space text-4xl font-bold mb-4 opacity-90">05</div>
+                    <h3 class="text-xl font-bold mb-3">Provide feedback, promote continuous improvement</h3>
+                    <ul class="space-y-3 text-sm text-slate-200">
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-brand-accent mt-1"></i> Collect feedback on AI tools, adoption challenges, user needs</li>
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-brand-accent mt-1"></i> Escalate insights & issues to relevant stakeholders</li>
+                    </ul>
+                </div>
+                <!-- 6 -->
+                <div class="bg-white/10 backdrop-blur-sm p-8 rounded-2xl border border-white/10 relative overflow-hidden reveal hover:-translate-y-2 transition-transform shadow-xl" style="transition-delay: 200ms;">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-brand-accent/20 rounded-bl-full -mr-4 -mt-4"></div>
+                    <div class="text-brand-accent font-space text-4xl font-bold mb-4 opacity-90">06</div>
+                    <h3 class="text-xl font-bold mb-3">Contribute to ambassadors’ networking</h3>
+                    <ul class="space-y-3 text-sm text-slate-200">
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-brand-accent mt-1"></i> Participate in AI Ambassadors’ community activities</li>
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-brand-accent mt-1"></i> Collaborate with other AI ambassadors to share success stories & best practices</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: HEALTHY HABITS (UPDATED AS 2 FLIP CARDS) -->
+    <section class="py-24 bg-slate-50 border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <i class="fa-solid fa-heart-pulse text-brand-accent text-4xl mb-4"></i>
+                <h2 class="text-3xl md:text-4xl font-bold text-brand-primary">Ideas for ‘Healthy habits’</h2>
+                <p class="text-slate-500 mt-2">Hover over the cards to reveal the practices</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                <!-- WHAT Card -->
+                <div class="flip-card reveal" style="height: 450px;">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <h3 class="text-white font-space text-5xl md:text-6xl font-bold tracking-widest">WHAT</h3>
+                            <i class="fa-solid fa-hand-pointer text-white/30 absolute bottom-6 right-6 text-2xl"></i>
+                        </div>
+                        <div class="flip-card-back">
+                            <span class="text-white/20 font-space text-5xl font-bold absolute top-6 left-6">WHAT</span>
+                            <div class="relative z-10 w-full h-full flex flex-col justify-center text-left pt-12">
+                                <ul class="text-white text-[15px] md:text-base list-disc pl-6 space-y-3 font-medium">
+                                    <li>Proactively reach out to teams (“want me to show you 2 use cases for your role?”)</li>
+                                    <li>Hold short “AI office hours” (e.g., 30 min open slot anyone can join)</li>
+                                    <li>Use AI live in meetings to demonstrate value in real time</li>
+                                    <li>Share quick wins regularly (“how I saved 20 mins with this prompt”)</li>
+                                    <li>Stay close to AI community (look for posts, news in MS Teams Group)</li>
+                                    <li>Create a simple, easy-to-access prompt library and keep it easy to access (link in your signature)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- HOW Card -->
+                <div class="flip-card reveal" style="height: 450px; transition-delay: 100ms;">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <h3 class="text-white font-space text-5xl md:text-6xl font-bold tracking-widest">HOW</h3>
+                            <i class="fa-solid fa-hand-pointer text-white/30 absolute bottom-6 right-6 text-2xl"></i>
+                        </div>
+                        <div class="flip-card-back">
+                            <span class="text-white/20 font-space text-5xl font-bold absolute top-6 left-6">HOW</span>
+                            <div class="relative z-10 w-full h-full flex flex-col justify-center text-left pt-12">
+                                <ul class="text-white text-[15px] md:text-base list-disc pl-6 space-y-4 font-medium">
+                                    <li>Be curious—ask questions before offering solutions</li>
+                                    <li>Keep explanations simple (focus on “what’s in it for them”)</li>
+                                    <li>Celebrate others’ success stories and make them visible</li>
+                                    <li>Respond quickly and positively—even small questions build trust</li>
+                                    <li>Follow up after helping someone (“Did it work? Want to improve it further?”)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5: THE DON'TS (Interactive Flip Cards) -->
+    <section class="py-24 bg-white border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-3xl md:text-4xl font-bold text-brand-primary mb-2">The Ambassador “Don’ts”</h2>
+                <p class="text-slate-500">Hover over the cards to reveal the guidelines</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Card 1 -->
+                <div class="flip-card reveal">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <span class="text-brand-accent font-space text-5xl font-bold mb-2">01</span>
+                            <h4 class="text-white font-bold text-lg">Don't overpromise</h4>
+                            <i class="fa-solid fa-hand-pointer text-white/30 absolute bottom-4 right-4"></i>
+                        </div>
+                        <div class="flip-card-back">
+                            <span class="text-white/30 font-space text-5xl font-bold mb-2 absolute top-4 left-4">01</span>
+                            <p class="text-white font-medium text-sm leading-relaxed relative z-10">Do not position AI as a magic solution for every difficulty in team’s work.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="flip-card reveal" style="transition-delay: 100ms;">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <span class="text-brand-accent font-space text-5xl font-bold mb-2">02</span>
+                            <h4 class="text-white font-bold text-lg">Don't ignore resistance</h4>
+                            <i class="fa-solid fa-hand-pointer text-white/30 absolute bottom-4 right-4"></i>
+                        </div>
+                        <div class="flip-card-back">
+                            <span class="text-white/30 font-space text-5xl font-bold mb-2 absolute top-4 left-4">02</span>
+                            <p class="text-white font-medium text-sm leading-relaxed relative z-10">Never dismiss colleagues who are skeptical or fearful. Listen to their concerns and address them with empathy.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="flip-card reveal" style="transition-delay: 200ms;">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <span class="text-brand-accent font-space text-5xl font-bold mb-2">03</span>
+                            <h4 class="text-white font-bold text-lg px-4">Don't use unapproved tools</h4>
+                            <i class="fa-solid fa-hand-pointer text-white/30 absolute bottom-4 right-4"></i>
+                        </div>
+                        <div class="flip-card-back">
+                            <span class="text-white/30 font-space text-5xl font-bold mb-2 absolute top-4 left-4">03</span>
+                            <p class="text-white font-medium text-sm leading-relaxed relative z-10">Never upload proprietary Motor Oil data, financial data, or sensitive data into public, non-governed AI tools (e.g. public ChatGPT).</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 4 -->
+                <div class="flip-card reveal" style="transition-delay: 300ms;">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <span class="text-brand-accent font-space text-5xl font-bold mb-2">04</span>
+                            <h4 class="text-white font-bold text-lg">Don't act as IT Support</h4>
+                            <i class="fa-solid fa-hand-pointer text-white/30 absolute bottom-4 right-4"></i>
+                        </div>
+                        <div class="flip-card-back">
+                            <span class="text-white/30 font-space text-5xl font-bold mb-2 absolute top-4 left-4">04</span>
+                            <p class="text-white font-medium text-sm leading-relaxed relative z-10">Do not get bogged down trying to fix issues with AI - escalate those to the IT helpdesk.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 6: SUCCESS INDICATORS (Aligned with Reference Image) -->
+    <section class="py-24 bg-slate-50 relative border-b border-slate-200">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-3xl md:text-4xl font-bold text-brand-primary">What <span class="uppercase">success</span> looks like for <span class="font-space">empow<span class="text-brand-accent">AI</span>ring U</span></h2>
+            </div>
+
+            <!-- Top Overarching Goals (Staggered Boxes) -->
+            <div class="flex flex-wrap justify-center items-center gap-4 md:gap-6 mb-20">
+                <div class="bg-brand-secondary/10 text-brand-secondary border-t-4 border-brand-accent px-6 py-4 rounded-lg font-bold shadow-sm reveal text-center w-full md:w-auto md:-translate-y-4">
+                    Increased AI<br>awareness & sentiment
+                </div>
+                <div class="bg-brand-secondary/10 text-brand-secondary border-t-4 border-brand-accent px-6 py-4 rounded-lg font-bold shadow-sm reveal text-center w-full md:w-auto md:translate-y-4" style="transition-delay: 100ms;">
+                    High usage<br>of Copilot
+                </div>
+                <div class="bg-brand-secondary/10 text-brand-secondary border-t-4 border-brand-accent px-6 py-4 rounded-lg font-bold shadow-sm reveal text-center w-full md:w-auto md:-translate-y-4" style="transition-delay: 200ms;">
+                    Increased AI use<br>case ideation
+                </div>
+                <div class="bg-brand-secondary/10 text-brand-secondary border-t-4 border-brand-accent px-6 py-4 rounded-lg font-bold shadow-sm reveal text-center w-full md:w-auto md:translate-y-4" style="transition-delay: 300ms;">
+                    Enhanced AI<br>capabilities
+                </div>
+            </div>
+
+            <!-- Divider Line -->
+            <div class="w-full h-px bg-slate-300 mb-16 reveal"></div>
+
+            <!-- Bottom Specific Metrics (2-Column Text Layout) -->
+            <div class="grid md:grid-cols-2 gap-x-16 gap-y-12">
+                <!-- Left Column -->
+                <div class="flex flex-col gap-10 reveal">
+                    <div>
+                        <h4 class="font-bold text-brand-primary text-xl mb-3">AI usage increase: <span class="font-normal text-slate-600">Your team shows increase in AI tools’ usage vs:</span></h4>
+                        <ul class="list-disc pl-8 text-slate-600 space-y-2 marker:text-brand-accent">
+                            <li>previous month,</li>
+                            <li>other teams, Group’s average</li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-bold text-brand-primary text-xl mb-3">Use-Case ‘pipeline’: <span class="font-normal text-slate-600">Identify and submit high value use cases</span></h4>
+                    </div>
+                </div>
+
+                <!-- Right Column -->
+                <div class="flex flex-col gap-10 reveal" style="transition-delay: 100ms;">
+                    <div>
+                        <h4 class="font-bold text-brand-primary text-xl mb-3">Highly active: <span class="font-normal text-slate-600">Increased participation in the AI Community</span></h4>
+                    </div>
+
+                    <div>
+                        <h4 class="font-bold text-brand-primary text-xl mb-3">Training completion: <span class="font-normal text-slate-600">Ensure a high percentage of your team finishes their required AI training modules before the set deadline.</span></h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 7: SUPPORT -->
+    <section class="py-24 bg-brand-primary text-white border-b-8 border-brand-accent relative overflow-hidden">
+        <!-- Decorative bg -->
+        <div class="absolute top-0 right-0 w-full h-full bg-[radial-gradient(ellipse_at_bottom_left,_var(--tw-gradient-stops))] from-brand-secondary/40 via-brand-primary to-brand-primary pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="mb-16 reveal">
+                <h2 class="text-3xl md:text-4xl font-bold">How you will be supported throughout this journey</h2>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-8">
+                <!-- Support 1 -->
+                <div class="bg-white/10 backdrop-blur-sm p-8 rounded-2xl border border-white/10 shadow-xl reveal">
+                    <div class="text-brand-accent font-bold text-sm tracking-widest uppercase border-b border-white/10 pb-4 mb-4">
+                        Networking through “Teams”
+                    </div>
+                    <div class="mb-4">
+                        <span class="text-xs text-brand-accent/80 font-bold uppercase tracking-wider block mb-1">WHAT</span>
+                        <h4 class="text-xl font-bold">MS teams ‘group’</h4>
+                        <p class="text-sm text-slate-200 mt-1">All AI ambassadors will be participants</p>
+                    </div>
+                    <div class="mb-4">
+                        <span class="text-xs text-brand-accent/80 font-bold uppercase tracking-wider block mb-1">WHY/SCOPE</span>
+                        <ul class="text-sm text-slate-200 list-disc pl-4 space-y-1">
+                            <li>Bring all ambassadors together (create sense of community)</li>
+                            <li>Provide answers to questions they may have</li>
+                            <li>Share quick wins, tips.</li>
+                        </ul>
+                    </div>
+                    <div class="bg-brand-primary/50 p-4 rounded-lg mt-6 border border-white/5">
+                        <span class="text-xs text-brand-accent font-bold uppercase tracking-wider block mb-1">HOW</span>
+                        <p class="text-xs text-slate-200">MoH AI adoption team will communicate with AI ambassadors through the “Group”, share tips, good practices, updates, etc. AI ambassadors can access the ‘Group” and write a question, upload an article, share a thought, etc.</p>
+                    </div>
+                </div>
+
+                <!-- Support 2 -->
+                <div class="bg-white/10 backdrop-blur-sm p-8 rounded-2xl border border-white/10 shadow-xl reveal" style="transition-delay: 100ms;">
+                    <div class="text-brand-accent font-bold text-sm tracking-widest uppercase border-b border-white/10 pb-4 mb-4">
+                        On-going feedback loops
+                    </div>
+                    <div class="mb-4">
+                        <span class="text-xs text-brand-accent/80 font-bold uppercase tracking-wider block mb-1">WHAT</span>
+                        <h4 class="text-xl font-bold">Feedback gathering</h4>
+                        <p class="text-sm text-slate-200 mt-1">On Ambassador needs & progress</p>
+                    </div>
+                    <div class="mb-4">
+                        <span class="text-xs text-brand-accent/80 font-bold uppercase tracking-wider block mb-1">WHY/SCOPE</span>
+                        <ul class="text-sm text-slate-200 list-disc pl-4 space-y-1">
+                            <li>Track ongoing Ambassador needs and alignment</li>
+                            <li>Plan and implement targeted support initiatives based on insights</li>
+                        </ul>
+                    </div>
+                    <div class="bg-brand-primary/50 p-4 rounded-lg mt-6 border border-white/5">
+                        <span class="text-xs text-brand-accent font-bold uppercase tracking-wider block mb-1">HOW</span>
+                        <p class="text-xs text-slate-200">Digital pulse surveys / periodically</p>
+                    </div>
+                </div>
+
+                <!-- Support 3 -->
+                <div class="bg-white/10 backdrop-blur-sm p-8 rounded-2xl border border-white/10 shadow-xl reveal" style="transition-delay: 200ms;">
+                    <div class="text-brand-accent font-bold text-sm tracking-widest uppercase border-b border-white/10 pb-4 mb-4">
+                        “AI Ambassadors” get together & share
+                    </div>
+                    <div class="mb-4">
+                        <span class="text-xs text-brand-accent/80 font-bold uppercase tracking-wider block mb-1">WHAT</span>
+                        <h4 class="text-xl font-bold">Community Sync</h4>
+                        <p class="text-sm text-slate-200 mt-1">AI Ambassadors’ community Sync</p>
+                    </div>
+                    <div class="mb-4">
+                        <span class="text-xs text-brand-accent/80 font-bold uppercase tracking-wider block mb-1">WHY/SCOPE</span>
+                        <ul class="text-sm text-slate-200 list-disc pl-4 space-y-1">
+                            <li>Review how AI adoption evolved during the previous month</li>
+                            <li>Share cross-functional good practices and quick wins</li>
+                            <li>Adress questions, concerns</li>
+                            <li>Update on upcoming initiatives</li>
+                        </ul>
+                    </div>
+                    <div class="bg-brand-primary/50 p-4 rounded-lg mt-6 border border-white/5">
+                        <span class="text-xs text-brand-accent font-bold uppercase tracking-wider block mb-1">HOW</span>
+                        <p class="text-xs text-slate-200">Digitally</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 8: ROADMAP (Vertical Timeline) -->
+    <section class="py-24 bg-white relative overflow-hidden">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <span class="text-brand-accent font-bold text-sm uppercase tracking-widest block mb-2">What will take place / Next Steps</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-brand-primary">AI ambassadors’ preparation</h2>
+            </div>
+
+            <div class="relative py-10">
+                <div class="timeline-line"></div>
+
+                <!-- Step 1 -->
+                <div class="relative z-10 flex flex-col md:flex-row items-center justify-between mb-12 reveal">
+                    <div class="order-2 md:order-1 md:w-5/12 bg-slate-50 p-6 rounded-2xl shadow-sm border border-slate-100 w-full ml-12 md:ml-0 md:text-right">
+                        <h4 class="font-bold text-brand-primary text-xl mb-1">LICENCE ALLOCATION</h4>
+                        <p class="text-slate-600 text-sm">M365 Copilot Licenses allocation to all AI Ambassadors</p>
+                    </div>
+                    <div class="order-1 md:order-2 w-12 h-12 bg-brand-primary text-white rounded-full flex items-center justify-center font-bold text-xl shadow-lg border-4 border-white absolute left-0 md:left-1/2 md:-translate-x-1/2 z-10">
+                        1
+                    </div>
+                    <div class="order-3 md:w-5/12 w-full ml-12 md:ml-0 text-left mt-2 md:mt-0">
+                        <span class="bg-brand-accent text-white text-xs font-bold px-3 py-1 rounded shadow-sm">8-12 JUNE</span>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="relative z-10 flex flex-col md:flex-row items-center justify-between mb-12 reveal">
+                    <div class="order-3 md:order-1 md:w-5/12 w-full ml-12 md:ml-0 text-left md:text-right mt-2 md:mt-0">
+                        <span class="bg-brand-accent text-white text-xs font-bold px-3 py-1 rounded shadow-sm">16-30 JUNE</span>
+                    </div>
+                    <div class="order-1 md:order-2 w-12 h-12 bg-brand-primary text-white rounded-full flex items-center justify-center font-bold text-xl shadow-lg border-4 border-white absolute left-0 md:left-1/2 md:-translate-x-1/2 z-10">
+                        2
+                    </div>
+                    <div class="order-2 md:order-3 md:w-5/12 bg-slate-50 p-6 rounded-2xl shadow-sm border border-slate-100 w-full ml-12 md:ml-0 text-left">
+                        <h4 class="font-bold text-brand-primary text-xl mb-1">TRAININGS</h4>
+                        <p class="text-slate-600 text-sm mb-2">E-learnings suite on:</p>
+                        <ul class="text-sm text-slate-500 list-disc pl-4">
+                            <li>AI Fundamentals (3.20h)</li>
+                            <li>AI for Productivity (1.5h)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="relative z-10 flex flex-col md:flex-row items-center justify-between mb-12 reveal">
+                    <div class="order-2 md:order-1 md:w-5/12 bg-slate-50 p-6 rounded-2xl shadow-sm border border-slate-100 w-full ml-12 md:ml-0 md:text-right">
+                        <h4 class="font-bold text-brand-primary text-xl mb-1">LIVE WEBINARS</h4>
+                        <p class="text-slate-600 text-sm">1 live, instructor-led webinar (+Q&A session) (1h). Ηelp you advance your Copilot skills (5 slots: 23/06 (1), 25/06 (2), 26/06 (2)</p>
+                    </div>
+                    <div class="order-1 md:order-2 w-12 h-12 bg-brand-primary text-white rounded-full flex items-center justify-center font-bold text-xl shadow-lg border-4 border-white absolute left-0 md:left-1/2 md:-translate-x-1/2 z-10">
+                        3
+                    </div>
+                    <div class="order-3 md:w-5/12 w-full ml-12 md:ml-0 text-left mt-2 md:mt-0">
+                        <span class="bg-brand-accent text-white text-xs font-bold px-3 py-1 rounded shadow-sm">22-26 JUNE</span>
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="relative z-10 flex flex-col md:flex-row items-center justify-between reveal">
+                    <div class="order-3 md:order-1 md:w-5/12 w-full ml-12 md:ml-0 text-left md:text-right mt-2 md:mt-0">
+                        <span class="bg-brand-accent text-white text-xs font-bold px-3 py-1 rounded shadow-sm">30 JUNE</span>
+                    </div>
+                    <div class="order-1 md:order-2 w-12 h-12 bg-brand-primary text-white rounded-full flex items-center justify-center font-bold text-xl shadow-lg border-4 border-white absolute left-0 md:left-1/2 md:-translate-x-1/2 z-10">
+                        4
+                    </div>
+                    <div class="order-2 md:order-3 md:w-5/12 bg-slate-50 p-6 rounded-2xl shadow-sm border border-slate-100 w-full ml-12 md:ml-0 text-left">
+                        <h4 class="font-bold text-brand-primary text-xl mb-1">FACE2FACE WORKSHOP</h4>
+                        <p class="text-slate-600 text-sm">(NJV Athens Plaza) Full day workshop designed to fully prepare you for your role</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 9: GO LIVE CTA -->
+    <section class="py-20 bg-slate-50">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="bg-gradient-to-br from-brand-primary to-brand-secondary rounded-3xl p-8 md:p-12 shadow-2xl border border-brand-secondary/20 text-center reveal relative overflow-hidden">
+                <!-- Decorative elements -->
+                <div class="absolute top-0 right-0 w-32 h-32 bg-brand-accent rounded-full blur-[60px] opacity-40"></div>
+                
+                <h2 class="text-3xl md:text-5xl font-bold text-white mb-8 relative z-10">AI ambassadors’ network “go-live”</h2>
+                
+                <div class="grid sm:grid-cols-2 gap-6 relative z-10">
+                    <div class="bg-white/10 backdrop-blur-sm p-6 rounded-2xl border border-white/10 shadow-inner">
+                        <span class="text-brand-accent text-xs font-bold tracking-widest uppercase block mb-2">When</span>
+                        <div class="text-2xl font-bold text-white mb-1">1/7/2026</div>
+                        <p class="text-slate-200 text-sm">After “Face2Face workshop”</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-sm p-6 rounded-2xl border border-white/10 shadow-inner">
+                        <span class="text-brand-accent text-xs font-bold tracking-widest uppercase block mb-2">What</span>
+                        <p class="text-white text-sm font-medium">MoH Group employees will be informed about their assigned AI Ambassadors</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-brand-primary py-8 border-t border-brand-secondary text-center">
+        <div class="font-space font-bold text-lg tracking-tight text-white/80 mb-2">
+            empow<span class="text-brand-accent">AI</span>ring U
+        </div>
+        <p class="text-xs text-slate-300 uppercase tracking-widest">Empowering people to do what matters most</p>
+    </footer>
+
+    <!-- Scroll Animation Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target); 
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.reveal').forEach(element => {
+                observer.observe(element);
+            });
+        });
+    </script>
+</body>
+</html>
